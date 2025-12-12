@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conexión WiFi</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      text-align: center;
+      width: 300px;
+    }
+    .wifi-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background: white;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .loader {
+      border: 6px solid #333;
+      border-top: 6px solid white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+      display: none;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    #final {
+      display: none;
+      text-align: center;
+    }
+    #final img {
+      width: 100%;
+      max-width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="form">
+    <div class="wifi-icon">📶</div>
+    <input type="text" placeholder="Usuario" />
+    <input type="password" placeholder="Contraseña" />
+    <button onclick="conectar()">Conectar</button>
+  </div>
+
+  <div class="loader" id="loader"></div>
+
+  <div id="final">
+    <img src="gorilla-middle-finger.gif" />
+  </div>
+
+  <audio id="audio">
+    <source src="sonido-de-gemidos-broma-made-with-Voicemod.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    function conectar() {
+      document.getElementById("form").style.display = "none";
+      document.getElementById("loader").style.display = "block";
+
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("final").style.display = "block";
+        document.getElementById("audio").play();
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
